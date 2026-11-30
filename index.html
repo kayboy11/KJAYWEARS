@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KJAYWEARS | Fashion Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==================================
+         NAVIGATION
+    =================================== -->
+
+    <header>
+        <nav>
+
+            <h1>KJAYWEARS</h1>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#shop">Men</a></li>
+                <li><a href="#shop">Women</a></li>
+                <li><a href="#shop">Collections</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#shop" id="search-toggle">Search</a>
+                <a href="#cart">Cart (0)</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- ==================================
+         PRODUCT SEARCH
+    =================================== -->
+
+    <div class="search-container" id="search-container" style="display: none;">
+
+        <input
+            type="text"
+            id="product-search"
+            placeholder="Search for products..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <!-- ==================================
+         HERO SECTION
+    =================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p>NEW SEASON COLLECTION</p>
+
+            <h2>STYLE THAT<br> SPEAKS.</h2>
+
+            <p>Discover fashion that defines your identity.</p>
+
+            <a href="#shop">SHOP NOW</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         FEATURED COLLECTION
+    =================================== -->
+
+    <section class="featured-collection" id="shop">
+
+        <div class="section-heading">
+
+            <p>CURATED FOR YOU</p>
+
+            <h2>Featured Collection</h2>
+
+            <span>Discover pieces that define your style.</span>
+
+        </div>
+
+
+        <div class="product-grid">
+
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product-card">
+
+                <img
+                    src="images/men_image4.avif"
+                    alt="Men's outfit"
+                    class="product-image"
+                >
+
+                <div class="product-info">
+
+                    <h3>Classic Men's Outfit</h3>
+
+                    <p>₦35,000</p>
+
+                    <button type="button" class="add-to-cart">
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product-card">
+
+                <img
+                    src="images/women_image1.avif"
+                    alt="Women's outfit"
+                    class="product-image"
+                >
+
+                <div class="product-info">
+
+                    <h3>Elegant Women's Outfit</h3>
+
+                    <p>₦42,000</p>
+
+                    <button type="button" class="add-to-cart">
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product-card">
+
+                <img
+                    src="images/shoe.image.png"
+                    alt="Fashion sneakers"
+                    class="product-image"
+                >
+
+                <div class="product-info">
+
+                    <h3>Premium Sneakers</h3>
+
+                    <p>₦55,000</p>
+
+                    <button type="button" class="add-to-cart">
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         SHOPPING CART
+    =================================== -->
+
+    <section class="cart-section" id="cart">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cart-items">
+
+            <p>Your cart is currently empty.</p>
+
+        </div>
+
+        <h3 id="cart-total">Total: ₦0</h3>
+
+        <button type="button" id="checkout-btn">
+            PROCEED TO CHECKOUT
+        </button>
+
+
+        <!-- CHECKOUT FORM -->
+
+        <div
+            id="checkout-form"
+            class="checkout-form"
+            style="display: none;"
+        >
+
+            <h2>Customer Details</h2>
+
+            <form id="customer-form">
+
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="customer-email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Phone Number"
+                    required
+                >
+
+                <textarea
+                    id="customer-address"
+                    placeholder="Delivery Address"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    PLACE ORDER
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         PRODUCT DETAILS MODAL
+    =================================== -->
+
+    <div id="product-modal" class="product-modal">
+
+        <div class="product-modal-content">
+
+            <span class="close-modal">&times;</span>
+
+            <img
+                id="modal-image"
+                src=""
+                alt="Product Image"
+            >
+
+            <div class="modal-details">
+
+                <h2 id="modal-name"></h2>
+
+                <p id="modal-price"></p>
+
+                <p id="modal-description">
+                    Premium quality fashion designed for comfort and style.
+                </p>
+
+                <button type="button" id="modal-add-to-cart">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================
+         JAVASCRIPT
+    =================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

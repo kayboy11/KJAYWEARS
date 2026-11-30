@@ -1,0 +1,779 @@
+
+/* =========================
+   GENERAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #080808;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    background: #080808;
+    padding: 20px 8%;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav h1 {
+    color: #c5a46d;
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul a,
+.nav-icons a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav ul a:hover,
+.nav-icons a:hover {
+    color: #c5a46d;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 20px;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 600px;
+
+    background-image:
+        url("images/hero.image.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+/* Dark overlay */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.75),
+        rgba(0, 0, 0, 0.15)
+    );
+}
+
+/* Hero Text */
+
+.hero-content {
+    max-width: 550px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content p:first-child {
+    color: #c5a46d;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero-content h2 {
+    font-size: 65px;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero-content p {
+    color: #ddd;
+    margin-bottom: 30px;
+}
+
+.hero-content a {
+    display: inline-block;
+    background: #c5a46d;
+    color: #000;
+    padding: 15px 35px;
+    margin-top: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-content a:hover {
+    background: #fff;
+}
+
+
+/* =========================
+   FEATURED COLLECTION
+========================= */
+
+.featured-collection {
+    padding: 80px 8%;
+    background: #0a0a0a;
+    color: #fff;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    color: #b08d57;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.section-heading span {
+    color: #aaa;
+}
+
+
+/* =========================
+   PRODUCT GRID
+========================= */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: #151515;
+    overflow: hidden;
+}
+
+.product-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   PRODUCT INFORMATION
+========================= */
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.product-info a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #b08d57;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.product-info a:hover {
+    color: #fff;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 500px;
+        background-position: center;
+    }
+
+    .hero-content h2 {
+        font-size: 45px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+.add-to-cart {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    background: #c5a46d;
+    color: #080808;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart:hover {
+    background: #ffffff;
+}
+
+
+/* Shopping Cart */
+
+.cart-section {
+    padding: 70px 8%;
+    background: #111;
+}
+
+.cart-section h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+#cart-items {
+    margin-bottom: 25px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: #1c1c1c;
+}
+
+#cart-total {
+    color: #c5a46d;
+    font-size: 22px;
+}
+
+
+.remove-item {
+    background: #8b2525;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.remove-item:hover {
+    background: #c0392b;
+}
+
+.cart-item {
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity-btn {
+    background: #c5a46d;
+    color: #080808;
+    border: none;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.quantity-btn:hover {
+    background: #fff;
+}
+
+
+#checkout-btn {
+    background: #c5a46d;
+    color: #080808;
+    padding: 15px 35px;
+    border: none;
+    margin-top: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#checkout-btn:hover {
+    background: #fff;
+}
+
+
+/* ==================================
+   KJAYWEARS CHECKOUT FORM
+================================== */
+
+.checkout-form {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #151515;
+    border: 1px solid #c5a46d;
+    border-radius: 10px;
+}
+
+.checkout-form h2 {
+    color: #c5a46d;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+#customer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#customer-form input,
+#customer-form textarea {
+    width: 100%;
+    padding: 16px;
+    background: #080808;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 5px;
+    outline: none;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+#customer-form input:focus,
+#customer-form textarea:focus {
+    border-color: #c5a46d;
+}
+
+#customer-form input::placeholder,
+#customer-form textarea::placeholder {
+    color: #999;
+}
+
+#customer-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#customer-form button {
+    padding: 16px;
+    background: #c5a46d;
+    color: #080808;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#customer-form button:hover {
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+/* Mobile checkout styling */
+@media (max-width: 600px) {
+    .checkout-form {
+        padding: 20px;
+        margin: 30px 10px;
+    }
+
+    .checkout-form h2 {
+        font-size: 23px;
+    }
+}
+
+
+/* PRODUCT SEARCH */
+
+.search-container {
+    background: #080808;
+    padding: 20px 8%;
+    text-align: center;
+}
+
+.search-container input {
+    width: 100%;
+    max-width: 600px;
+    padding: 15px;
+    background: #151515;
+    color: #fff;
+    border: 1px solid #c5a46d;
+    border-radius: 5px;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-container input:focus {
+    border-color: #fff;
+}
+
+.product-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.product-modal-content {
+    background: #ffffff;
+    color: #080808;
+    width: 80%;
+    max-width: 700px;
+    padding: 30px;
+    margin: 100px auto;
+}
+
+#modal-image {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.close-modal {
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    float: right;
+}
+
+#modal-name {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+#modal-price {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#modal-add-to-cart {
+    background: #d4af37;
+    color: #080808;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.product-modal {
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.product-modal-content {
+    position: relative;
+}
+
+
+/* ==================================
+   KJAYWEARS PRODUCT DETAILS MODAL
+================================== */
+
+.product-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 30px 15px;
+    background: rgba(0, 0, 0, 0.9);
+    overflow-y: auto;
+}
+
+.product-modal-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    background: #151515;
+    color: #fff;
+    width: 90%;
+    max-width: 850px;
+    margin: 5vh auto;
+    padding: 35px;
+    border: 1px solid #c5a46d;
+    border-radius: 10px;
+}
+
+#modal-image {
+    width: 100%;
+    height: 380px;
+    object-fit: contain;
+    background: #080808;
+    border-radius: 8px;
+}
+
+.modal-details {
+    padding: 15px;
+}
+
+#modal-name {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+#modal-price {
+    font-size: 23px;
+    font-weight: bold;
+    color: #c5a46d;
+    margin-bottom: 20px;
+}
+
+#modal-description {
+    color: #bbb;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+#modal-add-to-cart {
+    width: 100%;
+    background: #c5a46d;
+    color: #080808;
+    padding: 15px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#modal-add-to-cart:hover {
+    background: #fff;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    color: #fff;
+    font-size: 32px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.close-modal:hover {
+    color: #c5a46d;
+}
+
+
+/* ==================================
+   MOBILE PRODUCT MODAL
+================================== */
+
+@media (max-width: 768px) {
+
+    .product-modal-content {
+        grid-template-columns: 1fr;
+        width: 95%;
+        padding: 25px 18px;
+        gap: 15px;
+    }
+
+    #modal-image {
+        height: 280px;
+    }
+
+    #modal-name {
+        font-size: 23px;
+    }
+
+    .modal-details {
+        padding: 5px;
+    }
+
+}
+
+
+/* ==================================
+   KJAYWEARS MOBILE RESPONSIVENESS
+================================== */
+
+@media (max-width: 768px) {
+
+    /* Navigation */
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    nav h1 {
+        font-size: 25px;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-icons {
+        justify-content: center;
+    }
+
+    /* Hero section */
+
+    .hero {
+        min-height: 480px;
+        padding: 0 6%;
+        background-position: center;
+    }
+
+    .hero-content h2 {
+        font-size: 42px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    /* Product collection */
+
+    .featured-collection {
+        padding: 55px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .product-card img {
+        height: 350px;
+    }
+
+    /* Shopping cart */
+
+    .cart-section {
+        padding: 50px 5%;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* Smaller mobile phones */
+
+@media (max-width: 480px) {
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav ul a,
+    .nav-icons a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero-content h2 {
+        font-size: 35px;
+    }
+
+    .hero-content a {
+        padding: 13px 25px;
+    }
+
+    .product-card img {
+        height: 280px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .checkout-form {
+        padding: 18px;
+    }
+
+}
+
+
